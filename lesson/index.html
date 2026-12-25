@@ -687,6 +687,51 @@ input[type=range]{background:linear-gradient(var(--b),var(--b)) center/100% 8px 
 .phcard::before{background:repeating-linear-gradient(transparent 0 38px,rgba(255,255,255,.22) 38px 40px)}
 .phtext{background:var(--softw) 0 0/256px,#fff;border:0;border-radius:10px;box-shadow:var(--lift)}
 /* end: style */
+/* ==== edges ==== */
+/* the side rail covered words on narrow screens: a line under the header instead */
+@media (max-width:1219px){
+  .rail{display:none}
+  .top::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:4px;background:var(--gold);transform:scaleX(0);transform-origin:0 50%}
+  @supports (animation-timeline:scroll()){
+    @keyframes topline{to{transform:scaleX(1)}}
+    .top::after{animation:topline linear both!important;animation-timeline:scroll(root)!important}
+  }
+}
+.feats>*,.route li,.vgrid>*,.eyes>*{min-width:0}
+.feat{min-width:0;overflow-wrap:break-word}
+@media (max-width:379px){
+  .hero .spaced{font-size:12px;letter-spacing:.02em}
+  .feats{gap:8px}.feat{padding:11px 8px;gap:6px;font-size:13.5px}.feat .no{font-size:27px}
+  .route ol{gap:8px}.route a{padding:12px 9px;gap:7px;font-size:14.5px}.route a b{font-size:28px}
+  .hstats{gap:12px}.hstats .stat{gap:7px}.hstats .stat b{font-size:34px}
+  .headrow{gap:9px}.headrow .chk{margin-left:4px;width:42px;height:42px}
+  .headrow .mega{font-size:58px}
+  .btn{padding-inline:14px;letter-spacing:.04em}
+}
+/* two buttons in a row share the width */
+.btn{max-width:100%}
+/* police tag stays whole */
+@media (max-width:759px){.gcard{width:120px;right:4px;bottom:-128px}.phone-wrap{margin-bottom:142px}}
+@media (min-width:760px) and (max-width:1219px){
+  .story{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px}
+  .story .mega{font-size:clamp(88px,12vw,150px)}
+  .phone-wrap{width:min(306px,100%);margin-bottom:96px}
+  .gcard{width:124px;right:0;bottom:-112px}
+}
+@media (min-width:760px) and (max-width:1023px){.dets{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.cards,.cards *{transition:none!important}}
+@media (max-width:759px){.gcard{bottom:-172px}.phone-wrap{margin-bottom:182px}}
+@media (max-width:479px){.yt .play{width:56px;height:56px;top:40%;box-shadow:0 0 0 7px rgba(255,255,255,.5)}}
+@media (min-width:760px) and (max-width:1219px){.gcard{bottom:-172px}.phone-wrap{margin-bottom:150px}}
+@media (min-width:760px) and (max-width:1099px){.h1{font-size:clamp(88px,12vw,104px);min-height:250px;display:flex;flex-direction:column;justify-content:flex-end}.hstats{margin-top:62px}.route a{padding:12px 9px;gap:7px;font-size:14.5px}}
+@media (min-width:1220px){.gcard{right:-46%}}
+/* the paper card behind shows its whole title */
+.idc.back{translate:5% -17%}.idc.back .t{left:7%;right:auto;text-align:left;top:3.5%;rotate:0deg;font-size:15px;white-space:nowrap}
+.scene{margin-top:34px}
+@media (min-width:760px){.idc.back .t{font-size:21px}.scene{margin-top:48px}}
+@media (max-width:379px){.idc.back .t{font-size:13px;letter-spacing:-.01em}.idc.back{translate:5% -19%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+/* ==== edges end ==== */
 </style>
 </head>
 <body>
